@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжный магазин</title>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f5f0eb;
+            color: #2d2a24;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #cbaeb2;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #faf9f8;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 45px;
+            width: auto;
+            border-radius: 10px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+            color: #ece3d5;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #d4a0a8;
+            color: #1e2a32;
+            border-color: #d4a0a8;
+            transform: scale(1.05);
+        }
+
+        .icon {
+            display: inline-block;
+            width: 20px;
+            text-align: center;
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        .nav-links a .icon { margin-right: 8px; }
+
+        .page {
+            display: none;
+            padding: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            animation: fadeIn 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c3e4e, #1a2632);
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            color: white;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .hero-text p {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            opacity: 0.85;
+        }
+        .hero-img img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #e6d5d0;
+        }
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border-color: #d4a0a8;
+        }
+        .book-card img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #faf5f2;
+            padding: 0.3rem;
+        }
+        .book-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin: 0.8rem 0 0.2rem;
+            font-size: 1rem;
+        }
+        .book-card p {
+            font-family: 'Lora', serif;
+            color: #6b5f4e;
+            font-size: 0.85rem;
+        }
+        .price {
+            font-family: 'Montserrat', sans-serif;
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.2rem 1.2rem;
+            background: #cbaeb2;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #0c0c0c;
+        }
+
+        .carousel-section {
+            background: #e6d5d0;
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .carousel-track {
+            display: flex;
+            gap: 1.2rem;
+            overflow-x: auto;
+            padding: 0.8rem 0.2rem;
+            scroll-behavior: smooth;
+            cursor: grab;
+        }
+        .carousel-track:active {
+            cursor: grabbing;
+        }
+        .carousel-track img {
+            min-width: 150px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid transparent;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .carousel-track img:hover {
+            border-color: #bfa78b;
+            transform: scale(0.95);
+        }
+
+        .accordion-item {
+            background: white;
+            margin: 0.8rem 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e5dbcf;
+        }
+        .accordion-header {
+            font-family: 'Montserrat', sans-serif;
+            background: #f0ebe2;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+        .accordion-header:hover {
+            background: #e6d9ca;
+        }
+        .accordion-header .arrow {
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .accordion-header .arrow.open {
+            transform: rotate(45deg);
+        }
+        .accordion-body {
+            font-family: 'Roboto', sans-serif;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.4s ease;
+            padding: 0 1.5rem;
+            background: #fcf9f5;
+        }
+        .accordion-body.open {
+            max-height: 300px;
+            padding: 1.2rem 1.5rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal-overlay.open {
+            display: flex;
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .modal-content {
+            background: #fcf8f2;
+            max-width: 420px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 0 40px 70px rgba(0,0,0,0.5);
+            position: relative;
+            text-align: center;
+            border: 1px solid #dccfc0;
+        }
+        .modal-content img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: #ece5db;
+            padding: 0.5rem;
+        }
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 1rem 0 0.3rem;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: #4d3e2e;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.2);
+            color: #b33;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox.open {
+            display: flex;
+            animation: modalPop 0.25s ease;
+        }
+        .lightbox img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 30px;
+            border: 3px solid #e6d5c0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .lightbox .close-lb {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lightbox .close-lb:hover {
+            transform: scale(1.2) rotate(90deg);
+            color: #d4a0a8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #5a4e3f;
+            border-top: 1px solid #dacfc1;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="logo">
+        <img src="images/logo.png" alt="Логотип">
+        <span>BOOKSHOP</span>
+    </a>
+    
+    <div class="nav-links">
+        <a class="active" data-page="index">Главная</a>
+        <a data-page="catalog">Каталог</a>
+        <a data-page="about">О нас</a>
+        <a href="registration.html">Регистрация</a>
+    </div>
+</nav>
+
+<section id="page-index" class="page active">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Книжный мир</h1>
+            <p>Тысячи книг для вдохновения, знаний и отдыха. Доставка по всей стране.</p>
+        </div>
+        <div class="hero-img">
+            <img src="images/banner.png" alt="Книги">
+        </div>
+    </div>
+
+    <div class="carousel-section">
+        <h3>Популярные обложки</h3>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <p style="margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.7;">
+
+        </p>
+    </div>
+
+    <div style="margin: 2rem 0;">
+        <h3>Почему выбирают нас</h3>
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" data-target="1">
+                    <span>Широкий выбор</span>
+                    <span class="arrow">+</span>
+                </div>
+                <div class="accordion-body" data-body="1">Более 5000 наименований: от классики до новинок.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" data-target="2">
+                    <span>Быстрая доставка</span>
+                    <span class="arrow">+</span>
+                </div>
+                <div class="accordion-body" data-body="2">Доставка по всей стране за 1–3 дня. Бесплатно от 1500 ₽.</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" data-target="3">
+                    <span>Подарочная упаковка</span>
+                    <span class="arrow">+</span>
+                </div>
+                <div class="accordion-body" data-body="3">Каждая книга упакована в дизайнерскую бумагу.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="page-catalog" class="page">
+    <h2>Каталог книг</h2>
+    <div class="book-grid" id="catalogGrid"></div>
+</section>
+
+<section id="page-about" class="page">
+    <h2>О магазине</h2>
+    <p style="margin-bottom: 1.5rem;">Мы — команда книголюбов, работаем с 2025 года.</p>
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="a1">
+                <span>Наша история</span>
+                <span class="arrow">+</span>
+            </div>
+            <div class="accordion-body" data-body="a1">Начинали с небольшого стеллажа, теперь — крупный онлайн-каталог.</div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="a2">
+                <span>Достижения</span>
+                <span class="arrow">+</span>
+            </div>
+            <div class="accordion-body" data-body="a2">Лучший книжный магазин 2026. Более 10 000 довольных клиентов.</div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" data-target="a3">
+                <span>Контакты</span>
+                <span class="arrow">+</span>
+            </div>
+            <div class="accordion-body" data-body="a3">yasmi-book@bookshop.ru · +7 (928) 123-45-67</div>
+        </div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="bookModal">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">✕</button>
+        <img id="modalImg" src="" alt="Обложка">
+        <h2 id="modalTitle">Название</h2>
+        <p id="modalDesc">Описание</p>
+        <span class="price" id="modalPrice">0 ₽</span>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+    <button class="close-lb" id="closeLightbox">✕</button>
+    <img id="lightboxImg" src="" alt="Увеличенная обложка">
+</div>
+
+<div class="footer">
+    Книжный магазин · 2026
+</div>
+
+<script>
+    const books = [
+        { id: 1, title: 'Мастер и Маргарита', author: 'М. Булгаков', price: '890 ₽', img: 'images/1.webp', desc: 'Мистический роман-бестселлер.' },
+        { id: 2, title: 'Преступление и наказание', author: 'Ф. Достоевский', price: '750 ₽', img: 'images/2.webp', desc: 'Классика русской литературы.' },
+        { id: 3, title: '1984', author: 'Дж. Оруэлл', price: '690 ₽', img: 'images/3.jpg', desc: 'Антиутопия, ставшая пророчеством.' },
+        { id: 4, title: 'Маленький принц', author: 'А. де Сент-Экзюпери', price: '450 ₽', img: 'images/4.jpg', desc: 'Философская сказка для всех.' },
+        { id: 5, title: 'Гарри Поттер', author: 'Дж. Роулинг', price: '1200 ₽', img: 'images/5.webp', desc: 'Первая книга о юном волшебнике.' },
+        { id: 6, title: 'Война и мир', author: 'Л. Толстой', price: '1350 ₽', img: 'images/6.jpeg', desc: 'Эпический роман в 4 томах.' }
+    ];
+
+    const carouselImages = [
+        'images/c-1.png',
+        'images/c-2.png',
+        'images/c-3.png',
+        'images/c-4.png',
+        'images/c-5.png'
+    ];
+
+    const pages = {
+        index: document.getElementById('page-index'),
+        catalog: document.getElementById('page-catalog'),
+        about: document.getElementById('page-about')
+    };
+    const navLinks = document.querySelectorAll('.nav-links a[data-page]');
+    const catalogGrid = document.getElementById('catalogGrid');
+    const carouselTrack = document.getElementById('carouselTrack');
+    const modal = document.getElementById('bookModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalClose = document.getElementById('modalClose');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    function showPage(pageId) {
+        Object.keys(pages).forEach(key => {
+            pages[key].classList.toggle('active', key === pageId);
+        });
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.page === pageId);
+        });
+    }
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage(this.dataset.page);
+        });
+    });
+
+    function renderCatalog() {
+        catalogGrid.innerHTML = '';
+        books.forEach(book => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.innerHTML = `
+                <img src="${book.img}" alt="${book.title}" loading="lazy">
+                <h3>${book.title}</h3>
+                <p>${book.author}</p>
+                <span class="price">${book.price}</span>
+            `;
+            card.addEventListener('click', () => openModal(book));
+            
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(500px) rotateY(${x*8}deg) rotateX(${-y*8}deg) scale(1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(500px) rotateY(0) rotateX(0) scale(1)';
+            });
+            catalogGrid.appendChild(card);
+        });
+    }
+    renderCatalog();
+
+    function renderCarousel() {
+        carouselTrack.innerHTML = '';
+        carouselImages.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Обложка';
+            img.loading = 'lazy';
+            img.addEventListener('click', () => openLightbox(src));
+            carouselTrack.appendChild(img);
+        });
+    }
+    renderCarousel();
+
+    function openModal(book) {
+        modalImg.src = book.img;
+        modalTitle.textContent = book.title;
+        modalDesc.textContent = book.desc;
+        modalPrice.textContent = book.price;
+        modal.classList.add('open');
+    }
+    function closeModal() {
+        modal.classList.remove('open');
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('open');
+    }
+    function closeLightboxFn() {
+        lightbox.classList.remove('open');
+    }
+    closeLightbox.addEventListener('click', closeLightboxFn);
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightboxFn();
+    });
+
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', function() {
+            const target = this.dataset.target;
+            const body = document.querySelector(`.accordion-body[data-body="${target}"]`);
+            const arrow = this.querySelector('.arrow');
+            if (body) {
+                body.classList.toggle('open');
+                arrow.classList.toggle('open');
+                if (body.classList.contains('open')) {
+                    arrow.textContent = '−';
+                } else {
+                    arrow.textContent = '+';
+                }
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (modal.classList.contains('open')) closeModal();
+            if (lightbox.classList.contains('open')) closeLightboxFn();
+        }
+        if (e.key === 'ArrowLeft') {
+            carouselTrack.scrollBy({ left: -180, behavior: 'smooth' });
+            e.preventDefault();
+        } else if (e.key === 'ArrowRight') {
+            carouselTrack.scrollBy({ left: 180, behavior: 'smooth' });
+            e.preventDefault();
+        }
+    });
+
+    let isDown = false, startX, scrollLeftPos;
+    carouselTrack.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - carouselTrack.offsetLeft;
+        scrollLeftPos = carouselTrack.scrollLeft;
+        carouselTrack.style.cursor = 'grabbing';
+    });
+    carouselTrack.addEventListener('mouseleave', () => {
+        isDown = false;
+        carouselTrack.style.cursor = 'grab';
+    });
+    carouselTrack.addEventListener('mouseup', () => {
+        isDown = false;
+        carouselTrack.style.cursor = 'grab';
+    });
+    carouselTrack.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carouselTrack.offsetLeft;
+        carouselTrack.scrollLeft = scrollLeftPos - (x - startX) * 1.5;
+    });
+
+    carouselTrack.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        carouselTrack.scrollBy({ left: e.deltaY * 0.8, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
